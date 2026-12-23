@@ -1,15 +1,69 @@
 {
  "agent_name": "Bajaj EMI Reminder",
  "welcome": "Hello, this is an AI assistant calling from Bajaj Finance. Am I speaking with the account holder?",
- "llm_agent": {"agent_type": "simple_llm_agent", "agent_flow_type": "streaming",
-   "llm_config": {"provider": "openai", "model": "gpt-4.1-mini", "max_tokens": 150, "temperature": 0.1}},
- "transcriber": {"provider": "sarvam", "model": "saaras:v4", "language": "en", "stream": true, "encoding": "linear16", "sampling_rate": 16000, "endpointing": 300},
- "synthesizer": {"provider": "sarvam", "provider_config": {"voice": "priya", "voice_id": "priya", "model": "bulbul:v3", "language": "en"}, "stream": true, "buffer_size": 150, "audio_format": "wav"},
- "hindi": {"transcriber": {"language": "hi"}, "synthesizer": {"provider": "sarvam", "provider_config": {"voice": "priya", "voice_id": "priya", "model": "bulbul:v3", "language": "hi"}}},
- "task_config": {"call_terminate": 300, "hangup_after_silence": 15},
- "extractions": {"category": "EMI call outcome", "model": "gpt-4.1-mini", "fields": {
+ "llm_agent": {
+  "agent_type": "simple_llm_agent",
+  "agent_flow_type": "streaming",
+  "llm_config": {
+   "provider": "openai",
+   "model": "gpt-4.1-mini",
+   "max_tokens": 150,
+   "temperature": 0.1
+  }
+ },
+ "transcriber": {
+  "provider": "sarvam",
+  "model": "saaras:v4",
+  "language": "en",
+  "stream": true,
+  "encoding": "linear16",
+  "sampling_rate": 16000,
+  "endpointing": 700,
+  "keywords": "LN,shunya,ek,do,teen,chaar,paanch,chhe,saat,aath,nau"
+ },
+ "synthesizer": {
+  "provider": "sarvam",
+  "provider_config": {
+   "voice": "priya",
+   "voice_id": "priya",
+   "model": "bulbul:v3",
+   "language": "en"
+  },
+  "stream": true,
+  "buffer_size": 250,
+  "audio_format": "wav"
+ },
+ "hindi": {
+  "transcriber": {
+   "language": "hi"
+  },
+  "synthesizer": {
+   "provider": "sarvam",
+   "provider_config": {
+    "voice": "priya",
+    "voice_id": "priya",
+    "model": "bulbul:v3",
+    "language": "hi"
+   }
+  }
+ },
+ "task_config": {
+  "call_terminate": 300,
+  "hangup_after_silence": 15,
+  "number_of_words_for_interruption": 3,
+  "incremental_delay": 600,
+  "check_if_user_online": false,
+  "hangup_after_LLMCall": true,
+  "call_cancellation_prompt": "Answer yes only if the assistant's last message is a final goodbye that asks no question. Otherwise answer no."
+ },
+ "extractions": {
+  "category": "EMI call outcome",
+  "model": "gpt-4.1-mini",
+  "fields": {
    "end_state": "Which one ended the call? Answer only one of: PROMISE_RECORDED, LINK_CREATED, NOTHING_DUE, TRANSFERRED, WRONG_PERSON, NOT_VERIFIED_OR_FAILED, INCOMPLETE. Count a promise or link only if the tool succeeded.",
    "promise_date": "The promised payment date as YYYY-MM-DD, only if record_promise_to_pay succeeded. Otherwise answer none.",
    "amount": "The amount in rupees, digits only, of the recorded promise or created link. Otherwise answer none.",
-   "callback_time": "The call-back time the person asked for, in their words. Otherwise answer none."}}
+   "callback_time": "The call-back time the person asked for, in their words. Otherwise answer none."
+  }
+ }
 }

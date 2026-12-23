@@ -1,7 +1,7 @@
 {
  "name": "transfer_call",
  "description": "Call to hand over to a human: job loss, hardship, dispute, never took the loan, says already paid but status is due, or asks for a person.",
- "pre_call_message": "I am connecting you to a colleague now.",
+ "pre_call_message": "I will try to connect you to a colleague. A web call cannot be transferred, so if this is one, a colleague will need to help you.",
  "parameters": {"type": "object", "properties": {"call_sid": {"type": "string", "description": "Unique call id"}}, "required": ["call_sid"]},
  "key": "transfer_call",
  "value": {"method": "POST", "url": null, "api_token": null, "param": "{\"call_transfer_number\": \"${TRANSFER_NUMBER}\", \"call_sid\": \"%(call_sid)s\"}"}

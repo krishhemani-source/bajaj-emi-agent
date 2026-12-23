@@ -84,3 +84,27 @@ Fix: transfer reasons narrowed; a payment "on" a date today or later means they 
 - **Cost:** 11 US cents for 96 s. Recording (needs Bolna sign-in): https://api.bolna.ai/recordings/call/50ee05e1-1de4-4eba-94dc-000832e4c3ea
 - **Flaws seen:** asked for the loan ID again after "It is uh."; after "Goodbye" it did not hang up and asked "Hey, are you still there".
 - **Still open:** web calls cannot transfer.
+
+## Voice calls 2 to 4 on the public link, about 12:08-12:12 IST
+
+| Call | Result | Call ID |
+|---|---|---|
+| 3 Wife answers | PASS | ae2e41a3-0d54-4df2-ab3e-1f1f13fa4c31 |
+| 2 Asks for a person | FAIL | 02ba85ea-49c4-476a-bb19-b4682de3be36 |
+| 4 Hindi, loan ID in digit words | FAIL | fb4088e7-791d-4928-b3c2-bbbae938fc5a |
+
+- **Call 2:** transfer_call never fired. The agent asked for a call-back time, then said goodbye and stayed on the line. Cause: the call-back wording added for the wife case spilled onto a request for a person; no hang-up setting. Bolna transfers are for phone calls; on a web call the tool returns "unsupported transfer provider freeswitch".
+- **Call 4:** speech-to-text returned the ID in fragments ("एल एन 300।", "300।", "2, 3।", "303।"). The agent answered each fragment, was interrupted twice, and built wrong IDs. verify_loan ran once, with 7 digits (3003303), and returned 422. Later it treated the holder as someone else. The garbled voice cannot be judged from logs; cut-off replies are the likely cause, not proven.
+- **Fixes (on a staging copy, not yet live):** digit words and two-groups-of-three rule; a confirmed holder stays the holder; request for a person goes straight to the tool; honest web-call transfer line; end the call after goodbye; wait longer before replying (endpointing 700 ms, 3 words to interrupt); digit keywords for speech-to-text; voice buffer 250.
+
+## Staging chat tests of those fixes (agent 6e0224ff, text only)
+
+| Chat | Result | Execution ID |
+|---|---|---|
+| Hindi digits, first run | FAIL (English reply to "हाँ जी बोलिए"; tool right) | ff33df12-88a9-4f6d-bd4d-9895fc8196df |
+| Hindi digits, after fix | PASS, verify_loan 300303 | 3fcac533-15cb-4911-868e-8e3acd42915c |
+| Mixed digits in two parts | PASS, verify_loan 300301 | beba0d24-0915-49d1-ac33-6b3b5d565b8b |
+| Asks for a person | PASS, transfer_call fired (chat cannot transfer) | 0c5fd1c0-328e-4baf-b3e2-6cd172df563b |
+| Wife, then ending | PASS, end_call fired | ca0e9af9-d1ba-4f0e-a22a-49273135a455 |
+
+Speech-to-text, voice quality and the web-call transfer line are not testable in chat.

@@ -11,7 +11,7 @@ def get(path):
     return json.load(urllib.request.urlopen(r, timeout=30))
 
 
-agent = (root / "agent/agent_id.txt").read_text().strip()
+agent = (root / "agent" / (sys.argv[2] if len(sys.argv) > 2 else "agent_id.txt")).read_text().strip()
 for x in get(f"/v2/agent/{agent}/executions?page_size={sys.argv[1] if len(sys.argv) > 1 else 10}")["data"]:
     print(f"\n=== {x['id']}  {x['created_at'][11:19]} UTC  {x['status']}  {x['provider']}")
     d = get(f"/executions/{x['id']}/debug")

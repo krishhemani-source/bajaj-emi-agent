@@ -7,6 +7,7 @@ HERE = pathlib.Path(__file__).parent
 env = dict(l.split("=", 1) for l in (HERE.parent / ".env").read_text().splitlines() if "=" in l and not l.startswith("#"))
 env = {k.strip(): v.strip().strip('"') for k, v in env.items()}
 test16 = "--test16" in sys.argv
+staging = "--staging" in sys.argv
 if test16:
     env["BAJAJ_API_KEY"] = "wrong-key-for-test-16"
 if not env.get("BOLNA_API_KEY"):
@@ -42,14 +43,14 @@ for f in sorted((HERE / "tools").glob("*.json")):
     tools.append(t)
 
 if any(x["name"] == "transfer_call" for x in tools):
-    handoff = ("Say one kind sentence, say you are connecting them to a colleague, then use the transfer tool. No arguing, no pressure, no payment question.\n"
-               "If it fails: say a colleague needs to handle this and you could not connect them. Do not promise a callback.")
+    handoff = ("Call the transfer tool at once. Do not say you are connecting them: the tool speaks that line itself. No arguing, no pressure, no payment question.\n"
+               "If the tool fails: say \"I could not connect you from this call. A colleague will need to help you. Goodbye.\" Never say a transfer happened. Do not promise a callback.")
 else:
     handoff = ("YOU CANNOT CONNECT OR TRANSFER THIS CALL. This overrides every other line about offering a human: never offer to connect, never ask if they want a colleague, never say you are connecting, never ask them to hold.\n"
                "Say one kind sentence, then that a colleague needs to handle this and you cannot connect them from this call, and end. No arguing, no payment question, no callback promise.")
 body = {
     "agent_config": {
-        "agent_name": cfg["agent_name"] + (" (test 16, wrong key)" if test16 else ""),
+        "agent_name": cfg["agent_name"] + (" (test 16, wrong key)" if test16 else " (staging)" if staging else ""),
         "agent_welcome_message": cfg["welcome"],
         "tasks": [{
             "task_type": "conversation",
@@ -67,7 +68,7 @@ body = {
     "agent_prompts": {"task_1": {"system_prompt": (HERE / "prompt.md").read_text().replace("[[HANDOFF]]", handoff)}},
 }
 
-idfile = HERE / ("agent_id_test16.txt" if test16 else "agent_id.txt")
+idfile = HERE / ("agent_id_test16.txt" if test16 else "agent_id_staging.txt" if staging else "agent_id.txt")
 if idfile.exists():
     agent_id = idfile.read_text().strip()
     api("PUT", f"/v2/agent/{agent_id}", body)
@@ -78,7 +79,7 @@ else:
     print("created", agent_id)
 
 ex, marker = cfg["extractions"], HERE / "extractions_done.json"
-if not test16 and not marker.exists():
+if not test16 and not staging and not marker.exists():
     cat = api("POST", f"/agent/{agent_id}/extraction-categories", {"name": ex["category"], "model": ex["model"]})
     for name, question in ex["fields"].items():
         api("POST", "/dispositions/", {"agent_id": agent_id, "category_id": cat["id"], "name": name,
