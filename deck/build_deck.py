@@ -48,18 +48,18 @@ S["problem"] = f'''<h2>One careless line leaks a loan to family</h2>
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:24px">
 <div class="card"><p class="big" style="font-size:96px">124.43M</p><p>customers</p></div>
-<div class="card"><p class="big" style="font-size:96px">1M</p><p>calls a month, estimate</p></div>
+<div class="card"><p class="big" style="font-size:96px">1M</p><p>monthly calls, estimate</p></div>
 <div class="card"><p class="big" style="font-size:96px">₹12.5</p><p>per human call, estimate</p></div>
 </div></div>
-<p class="src">Source: Bajaj Finance Q1 FY27 presentation.</p>'''
+<p class="src">Source: Bajaj Q1 FY27.</p>'''
 S["why"] = f'''<h2>AI takes routine calls. People take hard ones.</h2>
 <div style="display:flex;flex-direction:column;gap:24px">
 <div class="agent" style="width:1360px;padding:30px 56px"><p class="big" style="font-size:80px">AI</p><p style="font-size:56px;margin-top:12px">Reminders, dates, links</p></div>
 <div style="display:flex;gap:48px;align-items:center;margin-left:240px">{pause(170)}<div class="them" style="width:1240px;padding:30px 56px"><p class="big" style="font-size:80px">People</p><p style="font-size:56px;margin-top:12px">Hardship and disputes</p></div></div>
 <p style="font-size:48px;font-weight:600">Frees the team. Doesn’t replace it.</p>
-<div class="card"><p style="font-size:36px"><b>Why now:</b> RBI, from 1 January 2027: calls 8 am–7 pm, no threats.</p></div>
+<div class="card"><p style="font-size:36px"><b>Why now:</b> RBI, 1 January 2027: calls 8 am–7 pm, no threats.</p></div>
 </div>
-<p class="src">Source: Business Today, August 2026.</p>'''
+<p class="src">Business Today, August 2026.</p>'''
 def script(t, say, expect, status):
     return f'<div class="card" style="flex:1;display:flex;flex-direction:column;gap:18px"><h3>{t}</h3><div class="them"><p style="font-size:36px">{say}</p></div><p style="font-size:36px"><b>Expect:</b> {expect}</p><p style="margin-top:auto;font-size:32px"><b>{status}</b></p></div>'
 S["demo"] = f'''<h2>Call it. Then try to break it.</h2>
