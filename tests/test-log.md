@@ -228,3 +228,17 @@ Rollback: `git checkout rollback-final -- agent/ && python3 agent/deploy.py`. No
 Not retested by voice after 13:13. The transfer line is spoken by the platform, so a text chat does not show it.
 Known limits: Hindi loan IDs as digit words; unknown loan ID asks the birth date again; a text-chat "already paid" reply repeats that the EMI is due; phone transfer untested; one call once saved two promises.
 Yes audit at 13:14 IST: 29 writes (6 voice, 23 chat), each after a yes.
+
+## Final voice calls on the 13:13 version, 13:24-13:28 IST (agent frozen)
+
+| Scenario | Result | Call ID |
+|---|---|---|
+| Sanjay, pay on 28 December | PASS: full task done; did NOT hang up after goodbye | e3d374b2-1044-42e3-8bad-f3b909534c78 |
+| Hindi with "hmm" | PARTIAL: loan ID question repeated, voice sounded softer (tester on speaker; echo possible, not proven) | 62530bac-4d7a-4882-91cc-eb58cb43d0cf |
+
+- Hindi call, from the log: speech-to-text heard only "L N." twice before "L N 300303". After "हम्म" it repeated the same question with amount and date. 2500 for 2026-12-25 was saved once (PTP-6810), after "हाँ, कर दीजिए" (yes at 07:58:05 UTC, save at 07:58:07). No interruptions were logged.
+- Sanjay call: end_call did not run; the tester ended the call.
+- Recording of the Sanjay call: sanjay-call.m4a in the submission folder.
+- Yes audit: 31 writes (8 voice, 23 chat), each after a yes.
+
+**Known limits:** hang-up is unreliable; the loan ID may need repeating; a phone transfer is untested.

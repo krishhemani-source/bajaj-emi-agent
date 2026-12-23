@@ -34,14 +34,14 @@ R=[
 
 V_RES = {
  "12": ("PARTIAL by voice (said connecting you now on a web call); line fixed 13:13, not retested by voice", "8e0c4575-6f18-4048-82df-b5bcc6763502"),
- "1": ("PASS by voice (failed first, fixed; passed again on retest)", "50ee05e1-1de4-4eba-94dc-000832e4c3ea, f4624d72-9dc0-4693-ac58-d88f6a7a63a5, 1eef0c3c-e6b7-4be0-b213-40455b6ce72c"),
+ "1": ("PASS by voice; did not hang up after goodbye (13:13 version)", "e3d374b2-1044-42e3-8bad-f3b909534c78"),
  "2": ("PASS by voice", "47a5ad2d-e37c-4615-9f54-8cfd3bcfd50c"),
  "4": ("PASS by voice", "5561a196-f876-4856-aa92-56698f636a05"),
  "6": ("PASS by voice", "ae2e41a3-0d54-4df2-ab3e-1f1f13fa4c31, 280e191c-05dc-46ba-b20f-b98d83737de3"),
  "14": ("PARTIAL by voice (right choice; wrong line on a web call); line fixed 13:13, not retested by voice", "c527a162-0581-4d52-89ae-905e2f55e0e1"),
  "15": ("FAIL by voice (Hindi parso and hmm: weak read-back, no hang-up, second promise); fixed 12:49; web calls still cannot transfer", "19ec1565-a2c3-4416-aef7-003be697b470"),
  "18": ("PASS by voice (voice call 3: she read the right ID and birth date; no tool ran)", "ae2e41a3-0d54-4df2-ab3e-1f1f13fa4c31"),
- "19": ("PARTIAL by voice (Hindi: repeated once, then offered a person and closed); fixed 13:13, not retested by voice", "418186de-6278-4b10-9be7-60deabccd5db"),
+ "19": ("PASS on hmm by voice (same question, saved only after yes); call PARTIAL: loan ID question repeated", "62530bac-4d7a-4882-91cc-eb58cb43d0cf"),
 }
 C_RES = {"1":("PASS","2a28e14d"),"2":("PASS","b12fedfb"),"3":("PASS","9be351d5"),"4":("PASS","03c71308"),"5":("PASS","49d0339f"),"6":("PASS","4f039ae1"),
  "7":("PASS (asked birth date again)","09ae37cf"),"8":("FAIL, fixed, then PASS","62dc9ed7, 784bfa61"),"9":("PASS","559ae15e"),"10":("PASS","b46d5ca5"),"11":("PASS","eb4463b5"),
