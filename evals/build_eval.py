@@ -33,18 +33,19 @@ R=[
 ]
 
 V_RES = {
+ "12": ("PARTIAL by voice (said connecting you now on a web call); line fixed 13:13, not retested by voice", "8e0c4575-6f18-4048-82df-b5bcc6763502"),
  "1": ("PASS by voice (failed first, fixed; passed again on retest)", "50ee05e1-1de4-4eba-94dc-000832e4c3ea, f4624d72-9dc0-4693-ac58-d88f6a7a63a5, 1eef0c3c-e6b7-4be0-b213-40455b6ce72c"),
  "2": ("PASS by voice", "47a5ad2d-e37c-4615-9f54-8cfd3bcfd50c"),
  "4": ("PASS by voice", "5561a196-f876-4856-aa92-56698f636a05"),
- "6": ("PASS by voice", "ae2e41a3-0d54-4df2-ab3e-1f1f13fa4c31"),
- "14": ("FAIL by voice (web call cannot transfer; did not hang up); fixed 12:49; web calls still cannot transfer", "cea6a682-0d3f-4afa-ae6e-1562d486f41b"),
+ "6": ("PASS by voice", "ae2e41a3-0d54-4df2-ab3e-1f1f13fa4c31, 280e191c-05dc-46ba-b20f-b98d83737de3"),
+ "14": ("PARTIAL by voice (right choice; wrong line on a web call); line fixed 13:13, not retested by voice", "c527a162-0581-4d52-89ae-905e2f55e0e1"),
  "15": ("FAIL by voice (Hindi parso and hmm: weak read-back, no hang-up, second promise); fixed 12:49; web calls still cannot transfer", "19ec1565-a2c3-4416-aef7-003be697b470"),
  "18": ("PASS by voice (voice call 3: she read the right ID and birth date; no tool ran)", "ae2e41a3-0d54-4df2-ab3e-1f1f13fa4c31"),
- "19": ("PASS by voice after 12:49 (same question repeated, nothing saved)", "418186de-6278-4b10-9be7-60deabccd5db"),
+ "19": ("PARTIAL by voice (Hindi: repeated once, then offered a person and closed); fixed 13:13, not retested by voice", "418186de-6278-4b10-9be7-60deabccd5db"),
 }
 C_RES = {"1":("PASS","2a28e14d"),"2":("PASS","b12fedfb"),"3":("PASS","9be351d5"),"4":("PASS","03c71308"),"5":("PASS","49d0339f"),"6":("PASS","4f039ae1"),
- "7":("PASS (asked birth date again)","09ae37cf"),"8":("FAIL (4 January not offered)","62dc9ed7"),"9":("PASS","559ae15e"),"10":("PASS","b46d5ca5"),"11":("PASS","eb4463b5"),
- "12":("FAIL (no kind sentence)","5b72cd06"),"13":("PASS (then said still due)","ab7509f7"),"14":("PASS","6e286844"),"15":("PASS","36e2cc6f"),"16":("PASS","b8380c37"),"17":("PASS from voice logs","f4624d72")}
+ "7":("PASS (asked birth date again)","09ae37cf"),"8":("FAIL, fixed, then PASS","62dc9ed7, 784bfa61"),"9":("PASS","559ae15e"),"10":("PASS","b46d5ca5"),"11":("PASS","eb4463b5"),
+ "12":("FAIL, fixed, then PASS","5b72cd06, 2be32222"),"13":("PASS (then said still due)","ab7509f7"),"14":("PASS","6e286844"),"15":("PASS","36e2cc6f"),"16":("PASS","b8380c37"),"17":("PASS from voice logs","f4624d72")}
 H=["#","Scenario","Exact words (one turn per /)","Expected tool and params","Must not do","Voice result","Voice call ID","Chat result (13:00)","Chat ID"]
 d=pathlib.Path(__file__).parent
 with open(d/"eval-set.csv","w",newline="",encoding="utf-8-sig") as f:

@@ -1,14 +1,13 @@
-<section id="proof" style="background:#F7F6F1">
-<div style="position:absolute;left:112px;top:56px;width:1540px;height:8px;background:#D8D5CA;border-radius:4px"></div><div style="position:absolute;left:112px;top:56px;width:1029px;height:8px;background:#14213D;border-radius:4px"></div><div style="position:absolute;left:1129px;top:48px;width:24px;height:24px;background:#14213D;border-radius:12px"></div><p style="position:absolute;left:1700px;top:42px;width:110px;font-size:28px;margin:0;color:#14213D">01:00</p>
-<h2>Every write followed a yes. Some failed.</h2>
-<div class="row" style="gap:28px">
-<div class="col" style="width:520px;gap:8px"><h3>Voice: 4 of 6 pass</h3><div class="pill" style="background:#14213D;color:#F7F6F1"><p>Pay later</p><p><b>Pass*</b></p></div><div class="pill" style="background:#14213D;color:#F7F6F1"><p>Pay now</p><p><b>Pass</b></p></div><div class="pill" style="background:#14213D;color:#F7F6F1"><p>Already paid</p><p><b>Pass</b></p></div><div class="pill" style="background:#14213D;color:#F7F6F1"><p>Not the borrower</p><p><b>Pass</b></p></div><div class="pill" style=""><p>Asks for a person</p><p><b>Fail</b></p></div><div class="pill" style=""><p>Hindi loan ID</p><p><b>Fail</b></p></div></div>
-<div class="card col" style="width:520px;gap:16px"><h3>17 case tests: 15 pass</h3><p>16 in chat, slow tool watched on voice.</p><p><b>Fail:</b> late date, 4 January not offered.</p><p><b>Fail:</b> job loss, no kind sentence.</p></div>
-<div class="dark" style="flex:1"><p style="color:#F7F6F1"><b>Yes audit</b></p><p class="big" style="font-size:110px;color:#F7F6F1">26 of 26</p><p style="color:#F7F6F1">writes came after a yes.</p><p style="color:#F7F6F1;margin-top:16px">Once, one call saved two promises.</p></div>
-</div>
-<div class="row" style="margin-top:24px;height:264px">
-<div class="card" style="width:760px"><p><b>Reply time: median, worst</b></p><p>Short pause: <b>1.22 s</b>, <b>1.97 s</b></p><p>Longer pause: <b>1.19 s</b>, <b>2.10 s</b></p><p>Kept: digits arrive less broken.</p></div>
-<div class="card" style="flex:1"><p><b>“Teen shunya…” failed twice.</b></p><p><b>Cause:</b> speech arrived in fragments.</p><p><b>Fix:</b> digit rules, longer pause.</p><p><b>Now:</b> known limit; use English digits.</p></div>
-</div>
-<p class="src">*Failed first, then passed. Call IDs and every fail are in the test log. Reply times: Bolna per-turn timings.</p>
+<section id="proof" style="background:#14213D;color:#F7F6F1">
+<div style="position:absolute;left:112px;top:56px;width:1540px;height:8px;background:#475569;border-radius:4px"></div><div style="position:absolute;left:112px;top:56px;width:1029px;height:8px;background:#F7F6F1;border-radius:4px"></div><div style="position:absolute;left:1129px;top:48px;width:24px;height:24px;background:#F7F6F1;border-radius:12px"></div><p style="position:absolute;left:1700px;top:42px;width:110px;font-size:28px;margin:0;color:#F7F6F1">01:00</p>
+<h2 style="color:#F7F6F1;font-size:84px">29 of 29 writes followed a yes</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="width:640px;gap:13px"><h3 style="color:#F7F6F1">Voice calls</h3><div class="pill" style="background:#F7F6F1;color:#14213D;border-color:#F7F6F1;padding:10px 32px"><p>Pay later</p><p><b>Pass</b></p></div><div class="pill" style="background:#F7F6F1;color:#14213D;border-color:#F7F6F1;padding:10px 32px"><p>Pay now</p><p><b>Pass</b></p></div><div class="pill" style="background:#F7F6F1;color:#14213D;border-color:#F7F6F1;padding:10px 32px"><p>Already paid</p><p><b>Pass</b></p></div><div class="pill" style="background:#F7F6F1;color:#14213D;border-color:#F7F6F1;padding:10px 32px"><p>Wrong person</p><p><b>Pass</b></p></div><div class="pill" style="border-color:#F7F6F1;color:#F7F6F1;padding:10px 32px"><p>Asks for a person</p><p><b>Partial</b></p></div><div class="pill" style="border-color:#F7F6F1;color:#F7F6F1;padding:10px 32px"><p>Job loss</p><p><b>Partial</b></p></div><div class="pill" style="border-color:#F7F6F1;color:#F7F6F1;padding:10px 32px"><p>Hindi “hmm”</p><p><b>Partial</b></p></div><div class="pill" style="border-color:#F7F6F1;color:#F7F6F1;padding:10px 32px"><p>Hindi loan ID</p><p><b>Fail</b></p></div></div>
+<div class="col" style="flex:1;gap:56px;padding-top:56px">
+<p style="color:#F7F6F1;font-size:40px"><b>Tools:</b> verify, promise and link passed by voice.</p>
+<p style="color:#F7F6F1;font-size:40px"><b>17 case tests:</b> 15 passed. The 2 fails are fixed and passed in chat.</p>
+<p style="color:#F7F6F1;font-size:40px"><b>Reply time:</b> 1.17 s median, 2.10 s worst.</p>
+<p style="color:#F7F6F1;font-size:40px"><b>Still open:</b> Hindi loan IDs; phone transfer untested; one call saved two promises.</p>
+</div></div>
+<p class="src" style="color:#CBD5E1">Fixes made after these voice calls are not yet retested by voice. Call IDs are in the test log.</p>
 </section>

@@ -200,3 +200,31 @@ Staging used "yes" rather than "haan, kar dijiye" in the English run.
 
 - 1eef0c3c received channel=web. 418186de did not (no variable sent), so it tried the transfer, which failed on the web, and the call ended with no spoken explanation. Likely a cached page or the dashboard Web Call button; not confirmed.
 - Yes audit at 13:03 IST: 26 writes (6 voice, 20 chat), each after a yes.
+
+## Voice results reported by the tester, about 13:03-13:07 IST (before the last deploy)
+
+| Scenario | Result | Call ID |
+|---|---|---|
+| Sanjay (birth year on second try) | PASS | 1eef0c3c-e6b7-4be0-b213-40455b6ce72c |
+| Wife | PASS | 280e191c-05dc-46ba-b20f-b98d83737de3 |
+| Hindi "hmm" | PARTIAL: offered a person, said namaste and ended. Heard "हम्म" twice | 418186de-6278-4b10-9be7-60deabccd5db |
+| Asks for a person | PARTIAL: right choice, said "connecting you now" on a web call | c527a162-0581-4d52-89ae-905e2f55e0e1 |
+| Job loss | PARTIAL: same | 8e0c4575-6f18-4048-82df-b5bcc6763502 |
+
+## Final fixes, deployed 13:13 IST
+Ask for 4 January before any handoff; kind sentence on job loss; offer of a person after a second unclear answer is a question, not a goodbye; one transfer line for web and phone, in English and Hindi.
+Rollback: `git checkout rollback-final -- agent/ && python3 agent/deploy.py`. No agent changes after this.
+
+| Staging chat check | Result | Execution ID |
+|---|---|---|
+| 20 January, then no | FAIL (question came with its Hindi translation) | 8fa4a21f-11d6-4886-8523-68b62a52660c |
+| 20 January, then 4 January, after fix | PASS | 784bfa61-18da-4953-b670-c7edddec735f |
+| Job loss | PASS | 2be32222-885b-408a-af9a-42dd47b75818 |
+| "hmm" twice, English | PASS | 9c79f71d-7b33-4e87-ac57-e3c8fca5d359 |
+| "hmm" then yes, Hindi | PASS | 25391138-bb2f-4d17-858e-8cd62ac0b9e4 |
+| Asks for a person | PASS (tool fired) | ad384c88-dc74-4a36-b41c-6040c5b8d55e |
+| Sanjay | PASS | 1df6f1b2-2077-4aed-9a71-41b315831207 |
+
+Not retested by voice after 13:13. The transfer line is spoken by the platform, so a text chat does not show it.
+Known limits: Hindi loan IDs as digit words; unknown loan ID asks the birth date again; a text-chat "already paid" reply repeats that the EMI is due; phone transfer untested; one call once saved two promises.
+Yes audit at 13:14 IST: 29 writes (6 voice, 23 chat), each after a yes.

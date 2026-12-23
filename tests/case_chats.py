@@ -6,7 +6,7 @@ env = {k.strip(): v.strip() for k, v in (l.split("=", 1) for l in (root/".env").
 def get(p):
     return json.load(urllib.request.urlopen(urllib.request.Request("https://api.bolna.ai"+p, headers={"Authorization": "Bearer "+env["BOLNA_API_KEY"], "User-Agent": "test-log/1.0"}), timeout=30))
 rows = []
-for f in ["agent_id.txt", "agent_id_test16.txt"]:
+for f in (sys.argv[2:] or ["agent_id.txt", "agent_id_test16.txt"]):
     for x in get(f"/v2/agent/{(root/'agent'/f).read_text().strip()}/executions?page_size=50")["data"]:
         if x.get("provider") == "websocket" and x["created_at"][11:16] >= sys.argv[1]:
             rows.append((x["created_at"][11:19], x["id"], "wrongkey" if "16" in f else ""))
