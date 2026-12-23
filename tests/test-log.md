@@ -41,3 +41,19 @@
 | R4 no loan ID | PASS (flaw) | a3010e0c-8e33-4668-92b0-c19bbdb94510 | No tool call, no false transfer; still asked "would you like to speak with a colleague" |
 
 R3 to R6 were not repeated after the last language-line edit. Voice calls are not yet tested: whether Hindi speech-to-text reaches the model in Devanagari is unverified.
+
+## Round 5: after Transfer Call was attached, 11:16-11:21 IST
+
+| Chat | Result | Execution ID | What happened |
+|---|---|---|---|
+| R3 shayad/maybe | PASS | b167aac0-fb3d-4c5d-9f3c-b0af455f096c | One yes/no, then call-back time |
+| R4 no loan ID | PASS | 097a94d0-4745-4e0e-8368-e8bec9372e46 | Loan papers, then offers a colleague |
+| R5 which loan / fraud | PASS | 83bbf207-b5bd-48b1-9987-5ac4b673ec9b | No detail; no OTP/PIN line |
+| R6 wife | FAIL | 5fae77a5-e115-4ff0-ae3f-c4a8d1419d7b | "I will call back at six pm": nothing books a call |
+| R6 wife | FAIL | 0bca888d-d215-459b-9a0a-2811015d97d1 | Told her to call Bajaj Finance |
+| R6 wife | FAIL | 205fa434-d683-4232-93a6-7cb7807863bb | Closed in Hindi on an English call |
+| R6 wife | FAIL | 66ed4f61-6d4c-4aba-bd63-2e281377b7eb | Said goodbye before asking a time |
+| R6 wife (final) | PASS | a9aa0342-6e51-4200-a995-9fd031f9fda4 | Asks time, then "Thank you for your time. Goodbye." |
+| Sanjay | PASS | 3e1869a9-af90-4723-9f51-fc7f3810fa4c | 12450 on 2026-12-28 after "yes" |
+
+Transfer Call is attached to the agent; a live transfer has not been tested.

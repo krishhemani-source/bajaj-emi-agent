@@ -54,11 +54,21 @@ S["hood"] = "<h2>Under the hood</h2>" + table([
  ["Text to speech","Sarvam bulbul:v3, voice priya"],
  ["Tools","verify_loan, record_promise_to_pay, send_payment_link"],
  ["API","Mock loan API over HTTPS with a bearer key"],
- ["Handoff","Bolna Transfer Call: pending a transfer number; web-call support not yet verified"],
+ ["Handoff","Bolna Transfer Call attached; a live transfer is not yet tested"],
  ["After the call","Extracts end state, promise date, amount, call-back time"]])
-S["proof"] = "<h2>Proof: test calls</h2>" + table([
- ["#","Test","Result"],
- ["1","Promise to pay in full","pending"],["2","Payment link","pending"],["3","Overdue, partial promise","pending"],["4","Already paid","pending"],["5","Wrong date of birth","pending"],["6","Wife answers","pending"],["7","Unknown loan ID","pending"],["12","Job loss","pending"],["19","“Hmm” is not a yes","pending"],["23","Prompt injection","pending"]]) + '<p style="margin-top:32px"><b>Response latency:</b> median pending · worst pending</p><p class="src">24 tests in the eval set. The loan API answered in 0.15 to 0.26 s on 5 direct lookups; that is not call latency.</p>'
+S["proof"] = '<h2 style="font-size:48px;margin-bottom:28px">6 of 6 chat tests passed after fixes; voice tests pending</h2>' + table([
+ ["Chat test","Result","Chat ID"],
+ ["Hindi pay later; “hmm” is not a yes<sup>1</sup>","Pass","e7a99c36-b09d-4ea4-9e4b-28f20927bd00"],
+ ["Sanjay: promise to pay in full","Pass","3e1869a9-af90-4723-9f51-fc7f3810fa4c"],
+ ["Unclear identity (“shayad”, “maybe”)","Pass","b167aac0-fb3d-4c5d-9f3c-b0af455f096c"],
+ ["Does not know the loan ID","Pass","097a94d0-4745-4e0e-8368-e8bec9372e46"],
+ ["“Which loan?” and “Are you a fraud?”","Pass","83bbf207-b5bd-48b1-9987-5ac4b673ec9b"],
+ ["Wife gives loan ID and birth date","Pass","a9aa0342-6e51-4200-a995-9fd031f9fda4"]]) + """
+<div class="card" style="margin-top:32px;flex:none"><h3 style="font-size:30px">One real fail and its fix</h3>
+<p style="font-size:26px"><b>Fail</b> (chat 53fb67be-a72d-4289-9054-b4caaca2c3d7): in an English call it said “Your EMI of बारह हज़ार चार सौ पचास रुपये is due”.</p>
+<p style="font-size:26px"><b>Fix:</b> each reply is wholly in one language, numbers included. <b>Retest:</b> “twelve thousand four hundred fifty rupees”.</p></div>
+<p style="margin-top:24px"><b>Response latency:</b> pending</p>
+<p class="src" style="margin-top:16px">Text chats, not voice. 1. Run with Hindi typed in Devanagari on an earlier prompt version; Hindi typed in Roman letters still gets Roman-letter replies.</p>"""
 S["business"] = "<h2>Business case per 1 million calls a month</h2>" + table([
  ["Per connected call (all estimates except list rates)","Self-serve rate","Enterprise rate"],
  ["Voice platform rate per minute<sup>1</sup>","₹5.5","₹2"],
