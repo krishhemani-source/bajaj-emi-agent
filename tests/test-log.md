@@ -108,3 +108,29 @@ Fix: transfer reasons narrowed; a payment "on" a date today or later means they 
 | Wife, then ending | PASS, end_call fired | ca0e9af9-d1ba-4f0e-a22a-49273135a455 |
 
 Speech-to-text, voice quality and the web-call transfer line are not testable in chat.
+
+## Voice calls 5 and 6, about 12:15-12:20 IST (before the deploy)
+
+| Call | Result | Call ID |
+|---|---|---|
+| 5 Pay now | PASS | 47a5ad2d-e37c-4615-9f54-8cfd3bcfd50c |
+| 6 Rekha, already paid | PASS, two flaws | 9c040c10-1705-4395-bb81-a56d850b638b |
+
+- **Call 5:** amount read out at 06:46:18 UTC, "Yes, yes." at 06:46:26, send_payment_link(LN-300301, 12450) at 06:46:28, created PL-9318. Flaw: did not hang up and kept replying after "Goodbye".
+- **Call 6:** speech-to-text heard "27 Feb.", then "27 February.", then "1986."; the year arrived only on the third try. Fix: more ways to say the year; ask only "Which year?". Flaw: plain ending, no hang-up.
+
+## Summary of the six voice calls
+
+| # | Scenario | First result | Now |
+|---|---|---|---|
+| 1 | Sanjay pays on 28 December | FAIL (8ec95cbe) | PASS by voice (50ee05e1) |
+| 2 | Asks for a person | FAIL (02ba85ea) | fixed, chat only; voice retest pending |
+| 3 | Wife answers | PASS (ae2e41a3) | PASS |
+| 4 | Hindi loan ID in digit words | FAIL (fb4088e7) | fixed, chat only; voice retest pending |
+| 5 | Pay now | PASS (47a5ad2d) | PASS |
+| 6 | Rekha already paid | PASS with flaws (9c040c10) | new wording and hang-up, chat only; voice retest pending |
+
+## Deployed to the live agent at 12:25 IST
+
+Staging chat checks before deploy: year in Hindi words and in single digits; paid ending in English and Hindi; Sanjay promise. The first paid ending did not hang up; after requiring end_call it did (checked in English only).
+Rollback: `git checkout live-before-voice-fixes -- agent/ && python3 agent/deploy.py`

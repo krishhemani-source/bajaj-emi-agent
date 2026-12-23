@@ -54,7 +54,7 @@
   "incremental_delay": 600,
   "check_if_user_online": false,
   "hangup_after_LLMCall": true,
-  "call_cancellation_prompt": "Answer yes only if the assistant's last message is a final goodbye that asks no question. Otherwise answer no."
+  "call_cancellation_prompt": "Answer yes only if the assistant's last message is a final closing that asks no question, for example ending \"Goodbye\", \"have a lovely day\", \"नमस्ते\" or \"आपका दिन शुभ हो\", or saying it cannot continue. Otherwise answer no."
  },
  "extractions": {
   "category": "EMI call outcome",
