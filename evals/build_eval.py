@@ -33,13 +33,14 @@ R=[
 ]
 
 V_RES = {
- "1": ("PASS by voice (failed first: heard 'I was paid', transferred; fixed)", "8ec95cbe-fba7-4d15-b187-a515ffd27397, 50ee05e1-1de4-4eba-94dc-000832e4c3ea"),
+ "1": ("PASS by voice (failed first, fixed; passed again on retest)", "50ee05e1-1de4-4eba-94dc-000832e4c3ea, f4624d72-9dc0-4693-ac58-d88f6a7a63a5"),
  "2": ("PASS by voice", "47a5ad2d-e37c-4615-9f54-8cfd3bcfd50c"),
- "4": ("PASS by voice (year heard on third try; no hang-up; fixed, retest pending)", "9c040c10-1705-4395-bb81-a56d850b638b"),
+ "4": ("PASS by voice", "5561a196-f876-4856-aa92-56698f636a05"),
  "6": ("PASS by voice", "ae2e41a3-0d54-4df2-ab3e-1f1f13fa4c31"),
- "14": ("FAIL by voice (no transfer, asked call-back time); fixed in chat, voice retest pending", "02ba85ea-49c4-476a-bb19-b4682de3be36"),
- "15": ("FAIL by voice (Hindi from the start: loan ID in digit words not understood); fixed in chat, voice retest pending", "fb4088e7-791d-4928-b3c2-bbbae938fc5a"),
- "18": ("PASS by voice (in voice call 3, the wife call: she read the right ID and birth date; no tool ran)", "ae2e41a3-0d54-4df2-ab3e-1f1f13fa4c31"),
+ "14": ("FAIL by voice (web call cannot transfer; did not hang up); fixed 12:49, voice retest pending", "cea6a682-0d3f-4afa-ae6e-1562d486f41b"),
+ "15": ("FAIL by voice (Hindi parso and hmm: weak read-back, no hang-up, second promise); fixed 12:49, voice retest pending", "19ec1565-a2c3-4416-aef7-003be697b470"),
+ "18": ("PASS by voice (voice call 3: she read the right ID and birth date; no tool ran)", "ae2e41a3-0d54-4df2-ab3e-1f1f13fa4c31"),
+ "19": ("FAIL by voice before 12:49 (asked yes/no without the amount); chat pass after", "19ec1565-a2c3-4416-aef7-003be697b470"),
 }
 H=["#","Scenario","Exact words (one turn per /)","Expected tool and params","Must not do","Result","Call ID"]
 d=pathlib.Path(__file__).parent

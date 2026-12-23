@@ -134,3 +134,35 @@ Speech-to-text, voice quality and the web-call transfer line are not testable in
 
 Staging chat checks before deploy: year in Hindi words and in single digits; paid ending in English and Hindi; Sanjay promise. The first paid ending did not hang up; after requiring end_call it did (checked in English only).
 Rollback: `git checkout live-before-voice-fixes -- agent/ && python3 agent/deploy.py`
+
+## Voice retests after the 12:25 deploy (all web calls), about 12:32-12:43 IST
+
+| # | Scenario | Result | Call ID |
+|---|---|---|---|
+| 1 | Sanjay, pay on 28 December | PASS | f4624d72-9dc0-4693-ac58-d88f6a7a63a5 |
+| 2 | Hindi loan ID in digit words | FAIL | 9b43a9f5-4a24-4c9e-a938-e72c1c5f2677 |
+| 3 | Asks for a person | FAIL (no hang-up) | d7a29823-666b-4798-865c-728df2651167, cea6a682-0d3f-4afa-ae6e-1562d486f41b |
+| 4 | Rekha, already paid | PASS (year given separately) | 5561a196-f876-4856-aa92-56698f636a05 |
+| 5 | Transfer on a real phone call | FAIL as reported; no phone call exists in the Bolna logs, only web calls | see row 3 |
+| 6 | English, then Hindi parso offer and "hmm" | FAIL | 19ec1565-a2c3-4416-aef7-003be697b470 |
+
+### Causes, from the logs
+- **6:** history was not reset and no other prompt loaded. After "hmm" it asked yes or no without the amount, then saved 2500 on 2026-12-25 (PTP-6810) after "haan". The closing line did not hang up. Speech-to-text then returned long runs of numbers, and the agent asked how it could help. A later offer saved a second promise, 1000 (PTP-6155), after its own read-back and yes. Two promises from one call.
+- **3 and 5:** transfer_call fired and returned 400 "unsupported transfer provider freeswitch". The platform produced no reply after the failure, so end_call never ran. The line was not busy: it was never dialled. A real phone transfer is still untested.
+- **2:** the ID was heard as "पर तेरह", "एल एन", "300", "10", "303". The agent assembled 300303 after four prompts, then the birth date was heard as "नो, सब। सितंबर।" and the call was ended by the caller.
+- **4:** "27 February." was heard without the year; it asked only for the year.
+- The digit keywords added to speech-to-text at 12:25 may have caused the number runs. Not proven; removed.
+
+### Fixes, deployed 12:49 IST
+Same question repeated with amount and date; no second promise unless asked; widget sends channel=web so a web call says it cannot transfer and ends; "I'm connecting you now" on phone; join digits across turns; silence hang-up 10 s; digit keywords removed.
+Rollback: `git checkout live-before-retest-fixes -- agent/ && python3 agent/deploy.py`
+
+| Staging chat check | Result | Execution ID |
+|---|---|---|
+| Hindi: "हम्म" then "हाँ, कर दीजिए" | PASS | 8784d4f4-1c09-42d2-837e-9800f0fb00e6 |
+| English Sanjay: "hmm" then "yes" | PASS | 8aba7f5b-4394-42f3-8d1a-075ed26d57d8 |
+| Asks for a person, channel forced to web | PASS | a37b71a6-b79d-4fa8-b4a5-ad94db5b79d5 |
+
+Staging used "yes" rather than "haan, kar dijiye" in the English run.
+
+**Known limit:** Hindi loan IDs spoken as digit words are not reliable by voice. Not retested after 12:49.
