@@ -1,8 +1,27 @@
 {
  "name": "transfer_call",
  "description": "Call to hand over to a human: job loss, hardship, dispute, never took the loan, says already paid but status is due, or asks for a person.",
- "pre_call_message": "I'm connecting you now. Please stay on the line.",
- "parameters": {"type": "object", "properties": {"call_sid": {"type": "string", "description": "Unique call id"}}, "required": ["call_sid"]},
+ "pre_call_message": {
+  "en": "I'll try to connect you to a colleague now. If the call ends, please contact Bajaj Finance customer support.",
+  "hi": "मैं आपको अभी एक सहकर्मी से जोड़ने की कोशिश करती हूँ। अगर कॉल कट जाए, तो Bajaj Finance customer support से संपर्क करें।"
+ },
+ "parameters": {
+  "type": "object",
+  "properties": {
+   "call_sid": {
+    "type": "string",
+    "description": "Unique call id"
+   }
+  },
+  "required": [
+   "call_sid"
+  ]
+ },
  "key": "transfer_call",
- "value": {"method": "POST", "url": null, "api_token": null, "param": "{\"call_transfer_number\": \"${TRANSFER_NUMBER}\", \"call_sid\": \"%(call_sid)s\"}"}
+ "value": {
+  "method": "POST",
+  "url": null,
+  "api_token": null,
+  "param": "{\"call_transfer_number\": \"${TRANSFER_NUMBER}\", \"call_sid\": \"%(call_sid)s\"}"
+ }
 }

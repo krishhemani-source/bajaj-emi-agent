@@ -43,9 +43,8 @@ for f in sorted((HERE / "tools").glob("*.json")):
     tools.append(t)
 
 if any(x["name"] == "transfer_call" for x in tools):
-    handoff = ("Call channel: {channel}. If the channel is web: never call transfer_call; say \"I can't transfer a web call, so a colleague will need to help you. Goodbye.\" (in Hindi if they speak Hindi) and call end_call.\n"
-               "On any other channel: call the transfer tool at once. Do not say you are connecting them: the tool speaks that line itself. No arguing, no pressure, no payment question.\n"
-               "If the tool fails: say \"I could not connect you from this call. A colleague will need to help you. Goodbye.\" Never say a transfer happened. Do not promise a callback.")
+    handoff = ("Call the transfer tool at once. Do not say you are connecting them: the tool speaks that line itself. Never say a transfer happened. No arguing, no payment question, no callback promise.\n"
+               "If the tool fails: say \"Please contact Bajaj Finance customer support. Goodbye.\" and call end_call.")
 else:
     handoff = ("YOU CANNOT CONNECT OR TRANSFER THIS CALL. This overrides every other line about offering a human: never offer to connect, never ask if they want a colleague, never say you are connecting, never ask them to hold.\n"
                "Say one kind sentence, then that a colleague needs to handle this and you cannot connect them from this call, and end. No arguing, no payment question, no callback promise.")
