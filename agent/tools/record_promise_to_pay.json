@@ -1,0 +1,13 @@
+{
+ "name": "record_promise_to_pay",
+ "description": "Call only after a verified borrower (status due or overdue) heard the date and amount read back and then said a clear yes. Not for hmm, maybe, silence or a changed value. Date 2026-12-23 to 2027-01-04, amount not above the EMI. Once per request.",
+ "pre_call_message": "One moment, please.",
+ "parameters": {"type": "object", "properties": {
+   "loan_id": {"type": "string", "description": "The verified loan ID."},
+   "promised_date": {"type": "string", "description": "YYYY-MM-DD, for example 2026-12-28."},
+   "amount": {"type": "string", "description": "Rupees, digits only, for example 12450."}},
+  "required": ["loan_id", "promised_date", "amount"]},
+ "key": "custom_task",
+ "value": {"method": "POST", "param": {"loan_id": "%(loan_id)s", "promised_date": "%(promised_date)s", "amount": "%(amount)s"},
+  "url": "${BAJAJ_BASE_URL}/bank/promise-to-pay", "api_token": "Bearer ${BAJAJ_API_KEY}", "headers": {}}
+}

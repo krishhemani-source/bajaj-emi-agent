@@ -1,0 +1,12 @@
+{
+ "name": "send_payment_link",
+ "description": "Call only after a verified borrower (status due or overdue) wants to pay now, heard the amount read back and then said a clear yes. Amount not above the EMI. Once per request.",
+ "pre_call_message": "One moment, please.",
+ "parameters": {"type": "object", "properties": {
+   "loan_id": {"type": "string", "description": "The verified loan ID."},
+   "amount": {"type": "string", "description": "Rupees, digits only, for example 12450."}},
+  "required": ["loan_id", "amount"]},
+ "key": "custom_task",
+ "value": {"method": "POST", "param": {"loan_id": "%(loan_id)s", "amount": "%(amount)s"},
+  "url": "${BAJAJ_BASE_URL}/bank/payment-links", "api_token": "Bearer ${BAJAJ_API_KEY}", "headers": {}}
+}

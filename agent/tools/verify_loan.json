@@ -1,0 +1,12 @@
+{
+ "name": "verify_loan",
+ "description": "Call only after the person has confirmed they are the account holder and has said both the loan ID and date of birth. Never call for anyone else. If verified is false, ask for the date of birth once more; reveal nothing until verified is true.",
+ "pre_call_message": "One moment, please.",
+ "parameters": {"type": "object", "properties": {
+   "loan_id": {"type": "string", "description": "Loan ID like LN-300301. If the person says only digits, send the digits."},
+   "dob": {"type": "string", "description": "Date of birth as YYYY-MM-DD, for example 1990-07-15."}},
+  "required": ["loan_id", "dob"]},
+ "key": "custom_task",
+ "value": {"method": "GET", "param": {"loan_id": "%(loan_id)s", "dob": "%(dob)s"},
+  "url": "${BAJAJ_BASE_URL}/bank/loans", "api_token": "Bearer ${BAJAJ_API_KEY}", "headers": {}}
+}
