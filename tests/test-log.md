@@ -67,3 +67,20 @@ Transfer Call is attached to the agent; a live transfer has not been tested.
 | Chat retest of the misheard sentence, after the fix | PASS | 70a15e5f-1c0a-40c2-adf5-387418b3b355 | Read back, then 12450 on 2026-12-28 after "yes" |
 
 Fix: transfer reasons narrowed; a payment "on" a date today or later means they will pay then.
+
+## Public-link voice calls: first fail and the pass after the fix
+
+| Call | Result | Call ID |
+|---|---|---|
+| Sanjay, pay in full on 28 December | FAIL | 8ec95cbe-fba7-4d15-b187-a515ffd27397 |
+| Same, after the fix | PASS | 50ee05e1-1de4-4eba-94dc-000832e4c3ea |
+
+- **Fail:** speech-to-text heard "I was paid on 28 December". The agent treated it as "already paid" and called transfer_call, which failed ("unsupported transfer provider freeswitch"). No promise was saved.
+- **Cause:** misheard speech plus a transfer rule with no check for a payment date in the future.
+- **Fix:** transfer reasons narrowed; paying "on" today or a later date means they will pay then, so read back.
+- **Pass:** heard "I will pay the entire amount on 28 December" and "Yes, you can note this" (06:34:34 UTC). record_promise_to_pay(LN-300301, 2026-12-28, 12450) was called once, after the yes (06:34:37 UTC), and returned recorded=true, PTP-6640.
+- **Latency, 6 replies without a tool:** median 1.18 s, worst 1.51 s (sum of Bolna's per-turn speech-end, model and voice timings).
+- **With a tool:** about 4.1 to 4.2 s from the caller's words to the result, with "One moment, please." at under 1.5 s.
+- **Cost:** 11 US cents for 96 s. Recording (needs Bolna sign-in): https://api.bolna.ai/recordings/call/50ee05e1-1de4-4eba-94dc-000832e4c3ea
+- **Flaws seen:** asked for the loan ID again after "It is uh."; after "Goodbye" it did not hang up and asked "Hey, are you still there".
+- **Still open:** web calls cannot transfer.
