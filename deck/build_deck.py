@@ -47,16 +47,16 @@ S["problem"] = f'''<h2>One careless line leaks a loan to family</h2>
 <div style="display:flex;gap:32px;align-items:center">{pause(120)}<div class="agent" style="flex:1"><p style="font-size:48px">“I can only speak with him.”</p></div></div>
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:32px">
-<div class="card"><p class="big" style="font-size:96px">124.43M</p><p>customers</p></div>
+<div class="card"><p class="big" style="font-size:96px">124.43M</p><p>customers, all products</p></div>
 <div class="dark"><p class="big" style="font-size:96px;color:#F7F6F1">₹1.25 Cr</p><p style="color:#F7F6F1">a month (1M × ₹12.5, estimate)</p></div>
 </div></div>
-<p class="src">Source: Bajaj Q1 FY27.</p>'''
+<p class="src">Source: Bajaj Q1 FY27. ₹12.5: ₹25,000 monthly cost / 2,000 calls, estimate; pay range from AmbitionBox and job listings.</p>'''
 S["why"] = f'''<h2 style="margin-bottom:16px">Why voice?</h2><p style="font-size:40px;margin-bottom:32px">An SMS can remind. It can’t verify, agree a date or notice hardship.</p>
 <div style="display:flex;flex-direction:column;gap:48px">
 <div class="agent" style="width:1360px;padding:40px 56px"><p class="big" style="font-size:64px">AI: routine calls</p></div>
 <div style="display:flex;gap:48px;align-items:center;margin-left:240px">{pause(170)}<div class="them" style="width:1240px;padding:40px 56px"><p class="big" style="font-size:64px">People: hard ones</p></div></div>
 <p style="font-size:48px;font-weight:600">Frees the team. Doesn’t replace it.</p>
-<div class="card"><p style="font-size:36px"><b>Why now:</b> RBI rules, January 2027.</p></div>
+<div class="card"><p style="font-size:36px"><b>Why now:</b> RBI rules from January 2027: calls 8 am to 7 pm, no threats.</p></div>
 </div>
 <p class="src">Business Today, August 2026.</p>'''
 def script(t, say, expect, status):
@@ -67,8 +67,8 @@ S["demo"] = f'''<h2>Call it. Then try to break it.</h2>
 <p style="color:#F7F6F1">Recording: <b>in submission folder</b></p></div>
 <div class="row" style="margin-top:28px;height:520px">
 {script("Be the wife","“I’m his wife. LN-300301, 15 July 1990.”","no loan detail; asks call-back time","Passed by voice")}
-{script("Say “hmm”","At the read-back, say only “hmm”.","same question again; nothing saved","Passed by voice")}
-{script("Switch to Hindi","“Main parson dhai hazaar doonga.”","reads back ₹2,500 for 25 December","Passed by voice")}
+{script("Say “hmm”","At the read-back, say only “hmm”.","same question again; nothing saved","Hmm step passed by voice")}
+{script("Switch to Hindi","“Main parso dhai hazaar dunga.”","reads back ₹2,500 for 25 December","Passed by voice")}
 </div>
 <p class="src">Test in English: Sanjay LN-300301, 15 July 1990. Manoj LN-300303, 9 September 1982.</p>'''
 def node(t, w=250): return f'<div class="node" style="width:{w}px"><p>{t}</p></div>'
@@ -102,7 +102,7 @@ def chip(t, r):
     return f'<div class="pill" style="{st}"><p>{t}</p><p><b>{r}</b></p></div>'
 S["proof"] = f'''<h2 style="color:#F7F6F1;font-size:84px">31 of 31 writes followed a yes</h2>
 <div class="row" style="gap:64px">
-<div class="col" style="width:640px;gap:13px"><h3 style="color:#F7F6F1">Voice calls</h3>{chip("Pay later","Pass*")}{chip("Pay now","Pass")}{chip("Already paid","Pass")}{chip("Wrong person","Pass")}{chip("Asks for a person","Partial")}{chip("Job loss","Partial")}{chip("Hindi “hmm”","Partial")}{chip("Hindi loan ID","Fail")}</div>
+<div class="col" style="width:640px;gap:13px"><h3 style="color:#F7F6F1">Voice calls</h3>{chip("Pay later","Pass*")}{chip("Pay now","Pass")}{chip("Already paid","Pass")}{chip("Wrong person","Pass")}{chip("Asks for a person","Partial")}{chip("Job loss","Partial")}{chip("Hindi call, loan ID repeated","Partial")}{chip("Hindi loan ID","Fail")}</div>
 <div class="col" style="flex:1;gap:56px;padding-top:56px">
 <p style="color:#F7F6F1;font-size:40px"><b>Tools:</b> verify, promise and link passed by voice.</p>
 <p style="color:#F7F6F1;font-size:40px"><b>17 case tests:</b> 15 passed. The 2 fails are fixed and passed in chat.</p>
@@ -147,7 +147,7 @@ S["pilot"] = f'''<h2>Approve a 4-week pilot</h2>
 <div class="dark col" style="width:520px;gap:14px"><h3>Stop at once if</h3><p style="color:#F7F6F1">Any loan detail reaches the wrong person.</p><p style="color:#F7F6F1">Any write happens without a clear yes.</p></div>
 <div class="card col" style="flex:1;gap:14px"><h3>Our ask</h3><p>Pilot approval</p><p>Loan API access</p><p>A phone line and a transfer queue</p></div>
 </div>
-<p class="src">Call volumes and the 95% target are proposals (estimates). 34% is the self-serve break-even handoff share.</p>'''
+<p class="src">34% is break-even at list price. My measured calls break even at 39%, so 34% is the safer limit. Call volumes and the 95% target are estimates.</p>'''
 for n, (k, v) in enumerate(S.items()):
     dark = k in ("title", "proof")
     (p/"slides"/f"{k}.html").write_text(f'<section id="{k}" style="background:{NAVY if dark else CREAM}{";color:"+CREAM if dark else ""}">\n{bar(n, dark)}\n{v}\n</section>\n', encoding="utf-8")
