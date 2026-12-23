@@ -25,7 +25,7 @@ S = {}
 S["title"] = """<p class="eyebrow">Sales pitch to the Head of Customer Support</p>
 <h1>Bajaj Finance<br>EMI reminder voice agent</h1>
 <p style="margin-top:48px">Outbound calls in English and Hindi: verify the borrower, say what is due, record a payment date or create a payment link.</p>
-<p style="margin-top:64px"><b>Krish Hemani</b> · Section [to fill] · 23 December 2026</p>
+<p style="margin-top:64px"><b>Krish Hemani</b> · Section A · 23 December 2026</p>
 <p class="src">Mesa School case study. Mock API and mock data. Not affiliated with or endorsed by Bajaj Finance.</p>"""
 S["problem"] = "<h2>Reminder calls repeat every month, at scale</h2>" + cards(
  '<p class="big">124.43 M</p><p>Customer franchise on 30 June 2026. This counts all customers, not only active loans.<sup>1</sup></p>',
