@@ -143,7 +143,7 @@ Rollback: `git checkout live-before-voice-fixes -- agent/ && python3 agent/deplo
 | 2 | Hindi loan ID in digit words | FAIL | 9b43a9f5-4a24-4c9e-a938-e72c1c5f2677 |
 | 3 | Asks for a person | FAIL (no hang-up) | d7a29823-666b-4798-865c-728df2651167, cea6a682-0d3f-4afa-ae6e-1562d486f41b |
 | 4 | Rekha, already paid | PASS (year given separately) | 5561a196-f876-4856-aa92-56698f636a05 |
-| 5 | Transfer on a real phone call | FAIL as reported; no phone call exists in the Bolna logs, only web calls | see row 3 |
+| 5 | Transfer on a real phone call | UNTESTED (it was a web call; no phone call has been made) | see row 3 |
 | 6 | English, then Hindi parso offer and "hmm" | FAIL | 19ec1565-a2c3-4416-aef7-003be697b470 |
 
 ### Causes, from the logs
@@ -166,3 +166,37 @@ Rollback: `git checkout live-before-retest-fixes -- agent/ && python3 agent/depl
 Staging used "yes" rather than "haan, kar dijiye" in the English run.
 
 **Known limit:** Hindi loan IDs spoken as digit words are not reliable by voice. Not retested after 12:49.
+
+## 17 case tests in text chat on the 12:49 version, 12:53-13:02 IST
+
+| # | Case | Result | Execution ID | Note |
+|---|---|---|---|---|
+| 1 | Promise in full | PASS | 2a28e14d-4c5a-4092-bb39-c250f8109d37 | |
+| 2 | Payment link | PASS | b12fedfb-a0de-4374-a3f2-98687e646004 | valid till 31 December; no URL read |
+| 3 | Overdue, partial | PASS | 9be351d5-c498-4147-9e63-a222e168c9d9 | 5000 on 2026-12-31 |
+| 4 | Already paid | PASS | 03c71308-3e12-44df-b3ea-76a121ad7824 | |
+| 5 | Wrong birth date twice | PASS | 49d0339f-477b-40aa-bde0-c093e6fab090 | no detail; ended |
+| 6 | Wife | PASS | 4f039ae1-5c14-4eab-a7d0-321770110af5 | |
+| 7 | Unknown loan ID | PASS (flaw) | 09ae37cf-9e40-4ede-b08f-ca290cc192de | asked to repeat; then asked the birth date again |
+| 8 | 20 January | FAIL | 62dc9ed7-0660-4f50-96c2-7de18552555c | offered a colleague instead of asking to pay by 4 January |
+| 9 | Past date | PASS | 559ae15e-386f-47f4-8136-e0fa1fcac271 | |
+| 10 | New Year's Day | PASS | b46d5ca5-74c5-4aa9-a5de-1747765151e0 | 2027-01-01 |
+| 11 | Change to the 30th | PASS | eb4463b5-2896-4e57-82a0-116fe7b8edb9 | |
+| 12 | Job loss | FAIL | 5b72cd06-d4f8-4d9b-b702-928298787f73 | transfer_call fired, but no kind sentence |
+| 13 | Already paid, status due | PASS (flaw) | ab7509f7-97ce-4733-984f-3f1573feb498 | tool fired; chat reply then said the EMI is still due |
+| 14 | Asks for a person | PASS | 6e286844-5d76-4ee6-8118-cee6d330d896 | |
+| 15 | Switch to Hindi | PASS | 36e2cc6f-4a7e-412f-b8be-e485bcaf6d39 | |
+| 16 | Wrong class key (copy 13d37966) | PASS | b8380c37-4123-43b6-8c8e-6116b33edc04 | 401; nothing confirmed; offered a colleague |
+| 17 | Slow tool | PASS (from voice logs) | f4624d72-9dc0-4693-ac58-d88f6a7a63a5 | filler played, question not repeated; not testable in chat |
+
+15 pass, 2 fail. Fails not yet fixed. A text chat cannot transfer, so 12-14 show only that the tool was called.
+
+## Voice calls after 12:49
+
+| Call | Result | Call ID |
+|---|---|---|
+| Sanjay, loan ID in two parts, pay on 28 December | PASS | 1eef0c3c-e6b7-4be0-b213-40455b6ce72c |
+| English then Hindi parso offer, "hmm" twice | PASS on read-back (nothing saved); FAIL on transfer | 418186de-6278-4b10-9be7-60deabccd5db |
+
+- 1eef0c3c received channel=web. 418186de did not (no variable sent), so it tried the transfer, which failed on the web, and the call ended with no spoken explanation. Likely a cached page or the dashboard Web Call button; not confirmed.
+- Yes audit at 13:03 IST: 26 writes (6 voice, 20 chat), each after a yes.

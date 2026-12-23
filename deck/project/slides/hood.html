@@ -2,10 +2,10 @@
 <div style="position:absolute;left:112px;top:56px;width:1540px;height:8px;background:#D8D5CA;border-radius:4px"></div><div style="position:absolute;left:112px;top:56px;width:858px;height:8px;background:#14213D;border-radius:4px"></div><div style="position:absolute;left:958px;top:48px;width:24px;height:24px;background:#14213D;border-radius:12px"></div><p style="position:absolute;left:1700px;top:42px;width:110px;font-size:28px;margin:0;color:#14213D">00:50</p>
 <h2>Under the hood, with honest test status</h2>
 <div style="display:flex;gap:20px"><div class="node" style="width:260px;height:190px"><h3>Caller</h3><p style="font-size:32px">web or phone</p></div><p style="align-self:center;font-size:40px">→</p><div class="node" style="width:420px;height:190px"><h3>Speech to text</h3><p style="font-size:32px">Sarvam saaras:v4</p></div><p style="align-self:center;font-size:40px">→</p><div class="node" style="width:360px;height:190px"><h3>LLM</h3><p style="font-size:32px">gpt-4.1-mini</p></div><p style="align-self:center;font-size:40px">→</p><div class="node" style="width:420px;height:190px"><h3>Text to speech</h3><p style="font-size:32px">Sarvam bulbul:v3</p></div></div>
-<div class="row" style="margin-top:32px;height:470px">
-<div class="card col" style="width:560px"><h3>Tools → loan API</h3><p>verify_loan: <b>passed by voice</b></p><p>record_promise_to_pay: <b>passed by voice</b></p><p>send_payment_link: <b>passed by voice</b></p></div>
-<div class="card col" style="width:520px"><h3>Handoff → person</h3><p>Phone calls only.</p><p>Web call: transfer <b>failed</b>. It now says so and ends; voice <b>pending</b>.</p><p>Phone transfer: <b>not yet tested</b>.</p></div>
-<div class="dark col" style="flex:1"><h3>Model retires 31 December</h3><p style="color:#F7F6F1">Bolna drops gpt-4.1-mini then.</p><p style="color:#F7F6F1"><b>Plan:</b> move a test copy to Gemma 4 with Bolna’s migrator, rerun the 24 tests, switch only if every safety test passes.</p></div>
+<div class="row" style="margin-top:48px;height:420px">
+<div class="card col" style="width:560px"><h3>Tools → loan API</h3><p>verify, promise, link: <b>passed by voice</b></p></div>
+<div class="card col" style="width:520px"><h3>Handoff → person</h3><p>Web call: cannot transfer.</p><p>Phone transfer: <b>untested</b>.</p></div>
+<div class="dark col" style="flex:1"><h3>Model retires 31 December</h3><p style="color:#F7F6F1">Move a test copy to Gemma 4, rerun all tests, then switch.</p></div>
 </div>
-<p class="src">Retirement date and migrator: notice in the Bolna dashboard, 23 December 2026. The migration has not been done.</p>
+<p class="src">Bolna dashboard notice, 23 December 2026. Not yet migrated.</p>
 </section>
