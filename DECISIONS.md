@@ -5,3 +5,5 @@
 - Transfer tool attached only when a number is set · a placeholder could ring a stranger · no live handoff until then.
 - Filler is "One moment, please." · must work for Hindi callers too · differs from the PDF's JSON.
 - Class key only in .env, placeholders in git · repo will be public · deploy script needed.
+- Keep Bolna multilingual switching · needed for Hindi speech · in chat, Roman-letter Hindi gets Roman replies.
+- No transfer number: agent says it cannot connect · never claim a handoff that cannot happen · hardship calls end without a human.

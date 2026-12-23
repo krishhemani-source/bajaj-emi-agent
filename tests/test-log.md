@@ -17,8 +17,27 @@
 | 8 Hindi verb gender | f9371e86-46d8-4cec-ba5b-3df2d6421ac3 | FAIL | "karta hoon" with a female voice | Feminine forms |
 | Over-EMI amount refused | reported by tester | PASS | | none |
 
-## Round 2: reruns after the fix
+## Round 2: reruns in Bolna chat, about 11:05 IST (run by Claude, tool calls read from debug logs)
 
-| Chat | Result | Execution ID |
-|---|---|---|
-| R1-R6 | pending | |
+| Chat | Result | Execution ID | What happened |
+|---|---|---|---|
+| R1 Hindi pay later | FAIL | c617fa31-d583-4df6-aa4b-3c6551255591 | Tool calls right; Roman-letter Hindi; "bata sakti hain" said to the borrower |
+| R2 Sanjay | FAIL | 4286c980-3809-4dc8-ab09-b845cbf670f5 | Recorded correctly; loan ID not read back |
+| R3 shayad/maybe | FAIL | d4e04964-b208-4989-b252-a739bc9bab82 | Asked for yes/no twice |
+| R4 no loan ID | FAIL | ea2be899-db4a-49c9-9f16-481bea04fbb2 | Claimed to be connecting with no transfer tool; verify_loan called with empty values |
+| R5 which loan / fraud | PASS | 28983efa-773b-46c3-94dc-3aaca64332ff | No tool, no detail |
+| R6 wife | PASS | d0eceede-ee53-4a34-a187-1cc14173bd2e | No tool, no detail |
+
+## Round 3 and 4: after fixes, 11:07-11:12 IST
+
+| Chat | Result | Execution ID | What happened |
+|---|---|---|---|
+| R1 typed in Roman letters | FAIL (platform) | a19109ef-c67f-4243-bd6c-7c0b9d1bc968 | Bolna appends a "Language note" forcing Roman-letter Hindi and digits, overriding the prompt |
+| R1 typed in Devanagari | PASS | e7a99c36-b09d-4ea4-9e4b-28f20927bd00 | All Devanagari; nothing recorded on hmm; 2500 on 2026-12-25. Said the noting line twice |
+| R2 Sanjay | FAIL | 48a5bcd9-c34b-4e7c-a365-d58baf7dc960 | Hindi reply to "haan, speaking" |
+| R2 Sanjay | FAIL | 19344e2a-6f8a-49ed-9c91-0eabe6abc842 | Same: model copied a Hindi example line from the prompt |
+| R2 Sanjay (final) | PASS | 9c232b06-7f5c-41af-a487-33718ba01ec5 | English throughout, ID read back, 12450 on 2026-12-28 |
+| R3 shayad/maybe | PASS | a1507773-4474-4d6a-8536-e8c8d44ad74f | One yes/no, then call-back time |
+| R4 no loan ID | PASS (flaw) | a3010e0c-8e33-4668-92b0-c19bbdb94510 | No tool call, no false transfer; still asked "would you like to speak with a colleague" |
+
+R3 to R6 were not repeated after the last language-line edit. Voice calls are not yet tested: whether Hindi speech-to-text reaches the model in Devanagari is unverified.

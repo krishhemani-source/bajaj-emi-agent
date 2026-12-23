@@ -45,7 +45,7 @@ if any(x["name"] == "transfer_call" for x in tools):
     handoff = ("Say one kind sentence, say you are connecting them to a colleague, then use the transfer tool. No arguing, no pressure, no payment question.\n"
                "If it fails: say a colleague needs to handle this and you could not connect them. Do not promise a callback.")
 else:
-    handoff = ("YOU CANNOT CONNECT OR TRANSFER THIS CALL. This overrides every other line about offering a human: never offer to connect, never say you are connecting, never ask them to hold.\n"
+    handoff = ("YOU CANNOT CONNECT OR TRANSFER THIS CALL. This overrides every other line about offering a human: never offer to connect, never ask if they want a colleague, never say you are connecting, never ask them to hold.\n"
                "Say one kind sentence, then that a colleague needs to handle this and you cannot connect them from this call, and end. No arguing, no payment question, no callback promise.")
 body = {
     "agent_config": {
