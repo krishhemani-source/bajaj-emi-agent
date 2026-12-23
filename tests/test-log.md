@@ -57,3 +57,13 @@ R3 to R6 were not repeated after the last language-line edit. Voice calls are no
 | Sanjay | PASS | 3e1869a9-af90-4723-9f51-fc7f3810fa4c | 12450 on 2026-12-28 after "yes" |
 
 Transfer Call is attached to the agent; a live transfer has not been tested.
+
+## Round 6: first voice calls on the public link, about 11:59 IST
+
+| Call | Result | Execution ID | What happened |
+|---|---|---|---|
+| Voice, Sanjay, pay in full on 28 December | FAIL | 8ec95cbe-fba7-4d15-b187-a515ffd27397 | Speech-to-text heard "I was paid on 28 December"; agent transferred instead of reading back |
+| Same call, transfer | FAIL (platform) | 8ec95cbe-fba7-4d15-b187-a515ffd27397 | transfer_call returned 400 "unsupported transfer provider freeswitch": web calls cannot transfer; no reply followed |
+| Chat retest of the misheard sentence, after the fix | PASS | 70a15e5f-1c0a-40c2-adf5-387418b3b355 | Read back, then 12450 on 2026-12-28 after "yes" |
+
+Fix: transfer reasons narrowed; a payment "on" a date today or later means they will pay then.
