@@ -41,6 +41,12 @@ for f in sorted((HERE / "tools").glob("*.json")):
     params[t["name"]] = t.pop("value")
     tools.append(t)
 
+if any(x["name"] == "transfer_call" for x in tools):
+    handoff = ("Say one kind sentence, say you are connecting them to a colleague, then use the transfer tool. No arguing, no pressure, no payment question.\n"
+               "If it fails: say a colleague needs to handle this and you could not connect them. Do not promise a callback.")
+else:
+    handoff = ("YOU CANNOT CONNECT OR TRANSFER THIS CALL. This overrides every other line about offering a human: never offer to connect, never say you are connecting, never ask them to hold.\n"
+               "Say one kind sentence, then that a colleague needs to handle this and you cannot connect them from this call, and end. No arguing, no payment question, no callback promise.")
 body = {
     "agent_config": {
         "agent_name": cfg["agent_name"] + (" (test 16, wrong key)" if test16 else ""),
@@ -58,7 +64,7 @@ body = {
             "task_config": cfg["task_config"],
         }],
     },
-    "agent_prompts": {"task_1": {"system_prompt": (HERE / "prompt.md").read_text()}},
+    "agent_prompts": {"task_1": {"system_prompt": (HERE / "prompt.md").read_text().replace("[[HANDOFF]]", handoff)}},
 }
 
 idfile = HERE / ("agent_id_test16.txt" if test16 else "agent_id.txt")
